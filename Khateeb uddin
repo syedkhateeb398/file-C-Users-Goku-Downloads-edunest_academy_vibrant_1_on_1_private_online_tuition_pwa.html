@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduNest Academy — 1-on-1 Private Online Tuition | Khateeb Uddin</title>
+
+  <!-- Single-File PWA Manifest Snippet -->
+  <meta name="theme-color" content="#4f46e5">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22EduNest%20Academy%22%2C%22short_name%22%3A%22EduNest%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23ffffff%22%2C%22theme_color%22%3A%22%234f46e5%22%7D">
+
+  <!-- Tailwind CSS & Lucide Icons -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      scroll-behavior: smooth;
+    }
+    .font-editorial {
+      font-family: 'Fraunces', Georgia, serif;
+    }
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+    }
+    .hero-gradient {
+      background: linear-gradient(135deg, #eef2ff 0%, #f0fdf4 50%, #fffbeb 100%);
+    }
+    .canvas-container {
+      touch-action: none;
+    }
+    .pulse-dot {
+      animation: pulse 1.8s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.15); }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+  <!-- ==================== NAVIGATION ==================== -->
+  <header class="sticky top-0 z-40 glass-nav border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#home" class="flex items-center gap-2.5 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-emerald-500 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition">
+          <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <span class="font-extrabold text-lg tracking-tight text-slate-900 leading-none block">EduNest <span class="text-indigo-600">Academy</span></span>
+          <span class="text-[10px] font-semibold text-emerald-600 uppercase tracking-wider">1-on-1 Private Tuition</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-600">
+        <a href="#programs" class="hover:text-indigo-600 transition">Programs</a>
+        <a href="#fees" class="hover:text-indigo-600 transition">Fees</a>
+        <a href="#apply" class="hover:text-indigo-600 transition">Apply</a>
+        <a href="#careers" class="hover:text-indigo-600 transition">Teach With Us</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button onclick="openClassroomModal(false)" class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl shadow-sm transition">
+          <i data-lucide="mic" class="w-4 h-4"></i>
+          <span>1-on-1 Classroom</span>
+        </button>
+        <button onclick="openAdminLogin()" class="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl shadow-sm transition">
+          <i data-lucide="shield-check" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">Admin</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="home" class="hero-gradient pt-12 pb-16 sm:pt-16 sm:pb-24 border-b border-slate-200/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 bg-white/90 border border-indigo-100 rounded-full px-4 py-1.5 shadow-sm">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 pulse-dot"></span>
+          <span class="text-xs font-bold text-slate-700">100% Private 1-on-1 Voice & Whiteboard Classes • No Face Reveal</span>
+        </div>
+
+        <h1 class="font-editorial text-4xl sm:text-5xl font-bold text-slate-900 leading-tight tracking-tight">
+          Happy, Safe & Focused <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-emerald-600">1-on-1 Learning</span> From Home
+        </h1>
+
+        <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
+          Every student gets a <strong>dedicated private teacher</strong>—no crowded rooms, no distractions, and no face-reveal cameras. Trusted by parents for <strong>Grades 4–10</strong>, <strong>ETEA / MDCAT</strong>, and <strong>University & M.Phil</strong> programs.
+        </p>
+
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a href="#apply" class="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-3.5 rounded-2xl shadow-lg shadow-indigo-200 transition">
+            <i data-lucide="sparkles" class="w-5 h-5"></i>
+            Apply as a Student
+          </a>
+          <a href="https://wa.me/923330772986?text=Assalam-o-Alaikum%20Khateeb%20Uddin,%20I%20would%20like%20information%20about%201-on-1%20classes%20at%20EduNest%20Academy." target="_blank" class="inline-flex items-center gap-2 bg-white hover:bg-emerald-50 text-emerald-700 border-2 border-emerald-200 font-bold px-6 py-3.5 rounded-2xl shadow-sm transition">
+            <i data-lucide="message-circle" class="w-5 h-5"></i>
+            WhatsApp Admin (03330772986)
+          </a>
+        </div>
+
+        <div class="grid grid-cols-3 gap-4 pt-4 max-w-lg">
+          <div class="bg-white/80 rounded-2xl p-3.5 border border-slate-200/70 shadow-sm">
+            <p class="text-lg font-extrabold text-indigo-600">1-on-1</p>
+            <p class="text-xs font-medium text-slate-500">Alone With Teacher</p>
+          </div>
+          <div class="bg-white/80 rounded-2xl p-3.5 border border-slate-200/70 shadow-sm">
+            <p class="text-lg font-extrabold text-emerald-600">PKR 0</p>
+            <p class="text-xs font-medium text-slate-500">Security Fee & App</p>
+          </div>
+          <div class="bg-white/80 rounded-2xl p-3.5 border border-slate-200/70 shadow-sm">
+            <p class="text-lg font-extrabold text-amber-600">100%</p>
+            <p class="text-xs font-medium text-slate-500">Admin Verified Safety</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visual Highlight Card -->
+      <div class="lg:col-span-5">
+        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-slate-200/80 space-y-5 relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-32 h-32 bg-amber-100 rounded-full -mr-12 -mt-12 opacity-60"></div>
+          <div class="flex items-center justify-between relative">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-indigo-600">Director & Admin</p>
+              <h3 class="text-xl font-extrabold text-slate-900">Khateeb Uddin</h3>
+            </div>
+            <div class="w-12 h-12 rounded-2xl bg-indigo-50 flex items-center justify-center text-indigo-600">
+              <i data-lucide="shield-alert" class="w-6 h-6"></i>
+            </div>
+          </div>
+
+          <div class="space-y-3 relative">
+            <div class="flex items-start gap-3 p-3 rounded-2xl bg-emerald-50 border border-emerald-100">
+              <i data-lucide="mic-off" class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5"></i>
+              <div>
+                <p class="text-sm font-bold text-slate-900">Privacy-First Classrooms</p>
+                <p class="text-xs text-slate-600">Voice + Interactive Whiteboard only. Zero face-reveal cameras for students or teachers.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3 p-3 rounded-2xl bg-indigo-50 border border-indigo-100">
+              <i data-lucide="eye" class="w-5 h-5 text-indigo-600 shrink-0 mt-0.5"></i>
+              <div>
+                <p class="text-sm font-bold text-slate-900">Admin Security Supervision</p>
+                <p class="text-xs text-slate-600">Only Admin can privately join a live session with dual-side camera verification to ensure quality & safety.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3 p-3 rounded-2xl bg-amber-50 border border-amber-100">
+              <i data-lucide="heart-handshake" class="w-5 h-5 text-amber-600 shrink-0 mt-0.5"></i>
+              <div>
+                <p class="text-sm font-bold text-slate-900">Direct Parent Communication</p>
+                <p class="text-xs text-slate-600">Talk directly with Khateeb Uddin on WhatsApp before admission: <strong>03330772986</strong>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PROGRAMS SECTION ==================== -->
+  <section id="programs" class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <span class="text-xs font-extrabold uppercase tracking-widest text-indigo-600">All Academic Levels</span>
+      <h2 class="font-editorial text-3xl font-bold text-slate-900 mt-1">Programs Offered (Boys & Girls)</h2>
+      <p class="text-sm text-slate-600 mt-2">Choose a category below to explore our dedicated 1-on-1 private subjects.</p>
+    </div>
+
+    <!-- Tabs -->
+    <div class="flex flex-wrap justify-center gap-2 mb-8">
+      <button onclick="switchCourseTab('school')" id="tab-school" class="course-tab px-5 py-2.5 rounded-xl text-sm font-bold bg-indigo-600 text-white shadow-sm transition">Grades 4–10</button>
+      <button onclick="switchCourseTab('etea')" id="tab-etea" class="course-tab px-5 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition">ETEA / MDCAT (PKR 15,000/mo)</button>
+      <button onclick="switchCourseTab('university')" id="tab-university" class="course-tab px-5 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition">University (PKR 10,000) & M.Phil (PKR 25,000)</button>
+    </div>
+
+    <!-- Tab Panels -->
+    <div id="panel-school" class="course-panel grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition">
+        <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center mb-4"><i data-lucide="book-open" class="w-5 h-5"></i></div>
+        <h3 class="font-bold text-lg text-slate-900">Grades 4 & 5 Foundation</h3>
+        <p class="text-sm text-slate-600 mt-2">Strong fundamentals in English, Mathematics, General Science, and Urdu with patient, encouraging teachers.</p>
+      </div>
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition">
+        <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center mb-4"><i data-lucide="compass" class="w-5 h-5"></i></div>
+        <h3 class="font-bold text-lg text-slate-900">Grades 6, 7 & 8 Middle</h3>
+        <p class="text-sm text-slate-600 mt-2">Concept clarity in Science, Math, Computer, and Languages to build confidence before board exams.</p>
+      </div>
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition">
+        <div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center mb-4"><i data-lucide="award" class="w-5 h-5"></i></div>
+        <h3 class="font-bold text-lg text-slate-900">Grades 9 & 10 Matric</h3>
+        <p class="text-sm text-slate-600 mt-2">Board exam mastery for Biology, Physics, Chemistry, Computer Science, and Mathematics.</p>
+      </div>
+    </div>
+
+    <div id="panel-etea" class="course-panel hidden grid sm:grid-cols-2 gap-6 max-w-4xl mx-auto">
+      <div class="bg-white rounded-2xl p-6 border border-emerald-200 shadow-sm">
+        <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center mb-4"><i data-lucide="stethoscope" class="w-5 h-5"></i></div>
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="font-bold text-lg text-slate-900">ETEA / MDCAT Medical Prep</h3>
+          <span class="text-xs font-extrabold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full">PKR 15,000/mo</span>
+        </div>
+        <p class="text-sm text-slate-600 mt-2">1-on-1 intensive MCQ drills, past paper analysis, time management, and high-yield Biology, Chemistry, Physics, and English.</p>
+      </div>
+      <div class="bg-white rounded-2xl p-6 border border-indigo-200 shadow-sm">
+        <div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center mb-4"><i data-lucide="target" class="w-5 h-5"></i></div>
+        <h3 class="font-bold text-lg text-slate-900">Weekly Mock Tests & Analytics</h3>
+        <p class="text-sm text-slate-600 mt-2">Personalized score tracking and mistake review directly with your private instructor and parent updates.</p>
+      </div>
+    </div>
+
+    <div id="panel-university" class="course-panel hidden grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="font-bold text-slate-900">Medical / MBBS</h3>
+          <span class="text-[11px] font-extrabold bg-indigo-50 text-indigo-700 px-2.5 py-0.5 rounded-full">PKR 10,000/mo</span>
+        </div>
+        <p class="text-xs text-slate-600 mt-1">Anatomy, Physiology, Biochemistry, Pathology & clinical concept coaching.</p>
+      </div>
+      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="font-bold text-slate-900">BS Physics</h3>
+          <span class="text-[11px] font-extrabold bg-indigo-50 text-indigo-700 px-2.5 py-0.5 rounded-full">PKR 10,000/mo</span>
+        </div>
+        <p class="text-xs text-slate-600 mt-1">Classical Mechanics, Electromagnetism, Quantum Physics & Mathematical Methods.</p>
+      </div>
+      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="font-bold text-slate-900">BS Biochemistry</h3>
+          <span class="text-[11px] font-extrabold bg-indigo-50 text-indigo-700 px-2.5 py-0.5 rounded-full">PKR 10,000/mo</span>
+        </div>
+        <p class="text-xs text-slate-600 mt-1">Metabolism, Enzymology, Molecular Biology & Lab report guidance.</p>
+      </div>
+      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="font-bold text-slate-900">BS Biotechnology</h3>
+          <span class="text-[11px] font-extrabold bg-indigo-50 text-indigo-700 px-2.5 py-0.5 rounded-full">PKR 10,000/mo</span>
+        </div>
+        <p class="text-xs text-slate-600 mt-1">Genetic Engineering, Bioinformatics, Cell Culture & Genomics.</p>
+      </div>
+      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="font-bold text-slate-900">BS Pharmacology / Pharm-D</h3>
+          <span class="text-[11px] font-extrabold bg-indigo-50 text-indigo-700 px-2.5 py-0.5 rounded-full">PKR 10,000/mo</span>
+        </div>
+        <p class="text-xs text-slate-600 mt-1">Pharmaceutics, Pharmacognosy, Drug Interactions & Therapeutics.</p>
+      </div>
+      <div class="bg-white rounded-2xl p-5 border border-amber-200 bg-amber-50/40 shadow-sm">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="font-bold text-slate-900">M.Phil Biochemistry</h3>
+          <span class="text-[11px] font-extrabold bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full">PKR 25,000/mo</span>
+        </div>
+        <p class="text-xs text-slate-600 mt-1">Advanced Biochemistry, research methodology, literature review & thesis support.</p>
+      </div>
+      <div class="bg-white rounded-2xl p-5 border border-indigo-200 bg-indigo-50/40 shadow-sm sm:col-span-2 lg:col-span-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-bold text-slate-900">BS Computer Science</h3>
+          <span class="text-[11px] font-extrabold bg-indigo-100 text-indigo-800 px-2.5 py-0.5 rounded-full">PKR 10,000/mo</span>
+        </div>
+        <p class="text-xs text-slate-600 mt-1">Programming (C++, Python, Java), Data Structures & Algorithms, OOP, Databases, OS & Web Development.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FEES SECTION ==================== -->
+  <section id="fees" class="py-16 bg-white border-y border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-emerald-600">Transparent & Honest</span>
+        <h2 class="font-editorial text-3xl font-bold text-slate-900 mt-1">Simple Fee Structure</h2>
+        <p class="text-sm text-slate-600 mt-2">One-time Admission Fee: <strong>PKR 9,000</strong> • Security Fee: <strong>PKR 0 (NO Security Fee)</strong> • App Access: <strong>FREE</strong></p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="rounded-3xl p-6 border-2 border-indigo-500 bg-indigo-50/30 shadow-md relative">
+          <span class="absolute -top-3 left-6 bg-indigo-600 text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">Classes 4–8</span>
+          <h3 class="text-base font-extrabold text-slate-900 mt-1">Classes 4, 5, 6, 7 & 8</h3>
+          <p class="text-2xl font-extrabold text-indigo-600 mt-2">PKR 3,500 – 5,000<span class="text-xs font-medium text-slate-500"> / mo</span></p>
+          <ul class="mt-4 space-y-2 text-xs text-slate-700">
+            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i> 1-on-1 Private Teacher</li>
+            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i> Admission Fee: <strong>PKR 9,000</strong></li>
+            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i> Security Fee: <strong>PKR 0 (None)</strong></li>
+            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i> Free Secure In-App Classroom</li>
+          </ul>
+        </div>
+
+        <div class="rounded-3xl p-6 border border-emerald-200 bg-emerald-50/20 shadow-sm">
+          <span class="inline-block bg-emerald-100 text-emerald-800 text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full">Test Prep</span>
+          <h3 class="text-base font-extrabold text-slate-900 mt-1">ETEA / MDCAT</h3>
+          <p class="text-2xl font-extrabold text-emerald-700 mt-2">PKR 15,000<span class="text-xs font-medium text-slate-500"> / mo</span></p>
+          <ul class="mt-4 space-y-2 text-xs text-slate-700">
+            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i> 1-on-1 MCQ & Past Paper Prep</li>
+            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i> Admission Fee: <strong>PKR 9,000</strong></li>
+            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i> Security Fee: <strong>PKR 0 (None)</strong></li>
+            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i> Free Secure In-App Classroom</li>
+          </ul>
+        </div>
+
+        <div class="rounded-3xl p-6 border border-slate-200 bg-slate-50 shadow-sm">
+          <span class="inline-block bg-indigo-100 text-indigo-800 text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full">Undergraduate</span>
+          <h3 class="text-base font-extrabold text-slate-900 mt-1">University Programs</h3>
+          <p class="text-2xl font-extrabold text-slate-900 mt-2">PKR 10,000<span class="text-xs font-medium text-slate-500"> / mo</span></p>
+          <ul class="mt-4 space-y-2 text-xs text-slate-700">
+            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i> MBBS, BS Physics, Biochem, Biotech</li>
+            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i> Pharm-D & BS Computer Science</li>
+            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i> Admission: <strong>PKR 9,000</strong> • Sec: <strong>PKR 0</strong></li>
+          </ul>
+        </div>
+
+        <div class="rounded-3xl p-6 border border-amber-200 bg-amber-50/30 shadow-sm">
+          <span class="inline-block bg-amber-100 text-amber-800 text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full">Postgraduate</span>
+          <h3 class="text-base font-extrabold text-slate-900 mt-1">M.Phil Biochemistry</h3>
+          <p class="text-2xl font-extrabold text-amber-700 mt-2">PKR 25,000<span class="text-xs font-medium text-slate-500"> / mo</span></p>
+          <ul class="mt-4 space-y-2 text-xs text-slate-700">
+            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i> Advanced 1-on-1 Research Coaching</li>
+            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i> Admission Fee: <strong>PKR 9,000</strong></li>
+            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i> Security Fee: <strong>PKR 0 (None)</strong></li>
+            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i> Free Secure In-App Classroom</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PUBLIC APPLICATION PORTALS ==================== -->
+  <section id="apply" class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-10">
+    <!-- Student Admission Form -->
+    <div class="bg-white rounded-3xl p-7 sm:p-8 border border-slate-200 shadow-lg">
+      <div class="flex items-center gap-3 mb-6">
+        <div class="w-11 h-11 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center"><i data-lucide="user-plus" class="w-6 h-6"></i></div>
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-900">Apply as a Student</h2>
+          <p class="text-xs text-slate-500">Admin Khateeb Uddin will contact parents first on WhatsApp.</p>
+        </div>
+      </div>
+
+      <form id="student-form" class="space-y-4">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <input required type="text" id="stu-name" placeholder="Student Full Name" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
+          <input required type="text" id="stu-parent" placeholder="Parent / Guardian Name" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
+        </div>
+        <input required type="tel" id="stu-phone" placeholder="WhatsApp Number (e.g. 03001234567)" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
+        <select required id="stu-program" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm bg-white focus:ring-2 focus:ring-indigo-500 outline-none">
+          <option value="">Select Class / Program</option>
+          <option>Class 4–5 (PKR 3,500–5,000/mo)</option>
+          <option>Class 6–8 (PKR 3,500–5,000/mo)</option>
+          <option>Class 9–10 (Matric)</option>
+          <option>ETEA / MDCAT Test Prep (PKR 15,000/mo)</option>
+          <option>Medical / MBBS (PKR 10,000/mo)</option>
+          <option>BS Physics (PKR 10,000/mo)</option>
+          <option>BS Biochemistry (PKR 10,000/mo)</option>
+          <option>BS Biotechnology (PKR 10,000/mo)</option>
+          <option>BS Pharmacology / Pharm-D (PKR 10,000/mo)</option>
+          <option>M.Phil Biochemistry (PKR 25,000/mo)</option>
+          <option>BS Computer Science (PKR 10,000/mo)</option>
+        </select>
+        <textarea id="stu-notes" rows="2" placeholder="Preferred time or subjects needed (optional)" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-indigo-500 outline-none"></textarea>
+        <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3.5 rounded-xl shadow-md transition">Submit Student Application</button>
+      </form>
+      <div id="student-msg" class="hidden mt-4 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold"></div>
+    </div>
+
+    <!-- Teacher Job Application Form -->
+    <div id="careers" class="bg-white rounded-3xl p-7 sm:p-8 border border-slate-200 shadow-lg">
+      <div class="flex items-center gap-3 mb-6">
+        <div class="w-11 h-11 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center"><i data-lucide="briefcase" class="w-6 h-6"></i></div>
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-900">Apply as a Teacher</h2>
+          <p class="text-xs text-slate-500">Join our private 1-on-1 teaching team (voice + whiteboard only).</p>
+        </div>
+      </div>
+
+      <form id="teacher-form" class="space-y-4">
+        <input required type="text" id="t-name" placeholder="Full Name" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 outline-none">
+        <input required type="tel" id="t-phone" placeholder="WhatsApp Number (e.g. 03001234567)" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 outline-none">
+        <select required id="t-subject" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm bg-white focus:ring-2 focus:ring-emerald-500 outline-none">
+          <option value="">Select Primary Teaching Field</option>
+          <option>Grades 4–8 (All Subjects)</option>
+          <option>Grades 9–10 (Science / Math / CS)</option>
+          <option>ETEA / MDCAT Test Prep</option>
+          <option>Medical / MBBS</option>
+          <option>BS Physics</option>
+          <option>BS Biochemistry</option>
+          <option>BS Biotechnology</option>
+          <option>BS Pharmacology / Pharm-D</option>
+          <option>M.Phil Biochemistry</option>
+          <option>BS Computer Science</option>
+        </select>
+        <input required type="text" id="t-qual" placeholder="Highest Qualification & Experience" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 outline-none">
+        <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 rounded-xl shadow-md transition">Submit Teacher Application</button>
+      </form>
+      <div id="teacher-msg" class="hidden mt-4 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold"></div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-slate-900 text-slate-300 py-10 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <p class="font-extrabold text-white text-lg">EduNest Academy</p>
+        <p class="text-xs text-slate-400">Admin: Khateeb Uddin • WhatsApp: +92 333 0772986 (03330772986)</p>
+      </div>
+      <a href="https://wa.me/923330772986" target="_blank" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition">
+        <i data-lucide="phone" class="w-4 h-4"></i> Contact Admin on WhatsApp
+      </a>
+    </div>
+  </footer>
+
+  <!-- ==================== 1-ON-1 CLASSROOM MODAL ==================== -->
+  <div id="classroom-modal" class="hidden fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+    <div class="bg-white w-full max-w-5xl rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[95vh]">
+      <div class="bg-slate-900 text-white px-5 py-3.5 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 pulse-dot"></span>
+          <div>
+            <p class="text-sm font-bold" id="classroom-title">Private 1-on-1 Session (Voice + Whiteboard Only)</p>
+            <p class="text-[11px] text-slate-400" id="classroom-subtitle">No face-reveal cameras active • Safe & Private</p>
+          </div>
+        </div>
+        <button onclick="closeClassroomModal()" class="text-slate-400 hover:text-white p-1"><i data-lucide="x" class="w-6 h-6"></i></button>
+      </div>
+
+      <!-- Admin-Only Security Camera Panel (Hidden for students & teachers) -->
+      <div id="admin-cam-panel" class="hidden bg-amber-50 border-b border-amber-200 px-5 py-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-xs font-extrabold text-amber-800 flex items-center gap-1.5">
+            <i data-lucide="shield-alert" class="w-4 h-4"></i> ADMIN SILENT SUPERVISOR MODE — Dual Security Feed
+          </span>
+          <button onclick="toggleSecurityCams()" id="toggle-cam-btn" class="text-xs font-bold bg-amber-600 hover:bg-amber-700 text-white px-3 py-1 rounded-lg">Enable Admin Camera Check</button>
+        </div>
+        <div id="security-cam-feeds" class="hidden grid grid-cols-2 gap-3 mt-2">
+          <div class="bg-slate-900 text-emerald-400 rounded-xl h-28 flex flex-col items-center justify-center text-xs font-semibold">
+            <i data-lucide="video" class="w-5 h-5 mb-1"></i> Teacher Security Feed (Admin Only)
+          </div>
+          <div class="bg-slate-900 text-indigo-400 rounded-xl h-28 flex flex-col items-center justify-center text-xs font-semibold">
+            <i data-lucide="video" class="w-5 h-5 mb-1"></i> Student Security Feed (Admin Only)
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Whiteboard Toolbar -->
+      <div class="bg-slate-100 px-4 py-2 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <button onclick="setPenColor('#0f172a', 3)" class="w-6 h-6 rounded-full bg-slate-900 border-2 border-white shadow"></button>
+          <button onclick="setPenColor('#4f46e5', 3)" class="w-6 h-6 rounded-full bg-indigo-600 border-2 border-white shadow"></button>
+          <button onclick="setPenColor('#059669', 3)" class="w-6 h-6 rounded-full bg-emerald-600 border-2 border-white shadow"></button>
+          <button onclick="setPenColor('#dc2626', 3)" class="w-6 h-6 rounded-full bg-red-600 border-2 border-white shadow"></button>
+          <button onclick="setPenColor('#0f172a', 8)" class="text-xs font-bold bg-white border border-slate-300 px-2.5 py-1 rounded-lg">Thick Marker</button>
+          <button onclick="undoStroke()" class="text-xs font-bold bg-white border border-slate-300 px-2.5 py-1 rounded-lg">Undo</button>
+          <button onclick="setPenColor('#ffffff', 16)" class="text-xs font-bold bg-white border border-slate-300 px-2.5 py-1 rounded-lg">Eraser</button>
+          <button onclick="clearBoard()" class="text-xs font-bold bg-slate-200 hover:bg-slate-300 px-2.5 py-1 rounded-lg">Clear Board</button>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="toggleMic()" id="mic-btn" class="inline-flex items-center gap-1.5 text-xs font-bold bg-emerald-600 text-white px-3 py-1.5 rounded-lg">
+            <i data-lucide="mic" class="w-3.5 h-3.5"></i> Voice On
+          </button>
+          <span class="text-[11px] font-semibold text-slate-500 bg-white px-2.5 py-1 rounded-lg border border-slate-200">Camera Disabled for Privacy</span>
+        </div>
+      </div>
+
+      <!-- HTML5 Whiteboard Canvas -->
+      <div class="canvas-container flex-1 bg-white relative overflow-hidden">
+        <canvas id="whiteboard" class="w-full h-[360px] sm:h-[420px] cursor-crosshair block"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ADMIN LOGIN MODAL ==================== -->
+  <div id="admin-login-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-3xl p-7 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-extrabold text-slate-900">Admin Portal Login</h3>
+        <button onclick="closeAdminLogin()" class="text-slate-400 hover:text-slate-700"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <p class="text-xs text-slate-500 mb-4">Private access for <strong>Khateeb Uddin</strong> only.</p>
+      <form id="admin-login-form" class="space-y-3">
+        <input required type="password" id="admin-pin-input" placeholder="Enter Admin Password" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
+        <button type="submit" class="w-full bg-slate-900 hover:bg-indigo-700 text-white font-bold py-3 rounded-xl transition">Unlock Admin Portal</button>
+      </form>
+      <p id="admin-login-error" class="hidden text-xs text-red-600 font-semibold mt-2">Incorrect password.</p>
+    </div>
+  </div>
+
+  <!-- ==================== ADMIN DASHBOARD MODAL ==================== -->
+  <div id="admin-dashboard-modal" class="hidden fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+    <div class="bg-white w-full max-w-5xl rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+      <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-extrabold">Admin Portal — Khateeb Uddin</h3>
+          <p class="text-xs text-slate-400">Manage Admissions, Teacher Jobs & Privately Monitor 1-on-1 Classes</p>
+        </div>
+        <button onclick="closeAdminDashboard()" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-6 h-6"></i></button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-6">
+        <!-- Live 1-on-1 Sessions Monitor -->
+        <div>
+          <h4 class="font-extrabold text-slate-900 mb-3 flex items-center gap-2">
+            <i data-lucide="eye" class="w-4 h-4 text-indigo-600"></i> Active 1-on-1 Sessions (Admin Supervisor Access)
+          </h4>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50 flex items-center justify-between">
+              <div>
+                <p class="text-sm font-bold text-slate-900">Class 10 Biology — 1-on-1</p>
+                <p class="text-xs text-slate-500">Student: Aisha K. • Teacher: Sir Bilal</p>
+              </div>
+              <button onclick="openClassroomModal(true, 'Class 10 Biology (Aisha K. & Sir Bilal)')" class="bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold px-3 py-2 rounded-xl">Join Privately</button>
+            </div>
+            <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50 flex items-center justify-between">
+              <div>
+                <p class="text-sm font-bold text-slate-900">BS Computer Science — 1-on-1</p>
+                <p class="text-xs text-slate-500">Student: Hamza M. • Teacher: Ms. Sara</p>
+              </div>
+              <button onclick="openClassroomModal(true, 'BS CS (Hamza M. & Ms. Sara)')" class="bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold px-3 py-2 rounded-xl">Join Privately</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Student Admissions List -->
+        <div>
+          <h4 class="font-extrabold text-slate-900 mb-3">Student Admissions Inbox</h4>
+          <div id="admin-students-list" class="space-y-2 text-sm"></div>
+        </div>
+
+        <!-- Teacher Applications List -->
+        <div>
+          <h4 class="font-extrabold text-slate-900 mb-3">Teacher Job Applications</h4>
+          <div id="admin-teachers-list" class="space-y-2 text-sm"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SCRIPT ==================== -->
+  <script>
+    const ADMIN_PASSWORD = '3986';
+    const STORAGE_KEYS = {
+      students: 'edunest_students_v3',
+      teachers: 'edunest_teachers_v3'
+    };
+
+    function safeIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    // Course Tabs
+    window.switchCourseTab = function(tab) {
+      document.querySelectorAll('.course-panel').forEach(p => p.classList.add('hidden'));
+      document.querySelectorAll('.course-tab').forEach(t => {
+        t.classList.remove('bg-indigo-600', 'text-white', 'shadow-sm');
+        t.classList.add('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+      });
+      const activePanel = document.getElementById('panel-' + tab);
+      const activeTab = document.getElementById('tab-' + tab);
+      if (activePanel) activePanel.classList.remove('hidden');
+      if (activeTab) {
+        activeTab.classList.remove('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+        activeTab.classList.add('bg-indigo-600', 'text-white', 'shadow-sm');
+      }
+    };
+
+    // Data Helpers
+    function getList(key) {
+      try { return JSON.parse(localStorage.getItem(key)) || []; }
+      catch { return []; }
+    }
+    function saveList(key, list) {
+      localStorage.setItem(key, JSON.stringify(list));
+    }
+
+    // Student Form
+    const studentForm = document.getElementById('student-form');
+    if (studentForm) {
+      studentForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const item = {
+          name: document.getElementById('stu-name').value.trim(),
+          parent: document.getElementById('stu-parent').value.trim(),
+          phone: document.getElementById('stu-phone').value.trim(),
+          program: document.getElementById('stu-program').value,
+          notes: document.getElementById('stu-notes').value.trim(),
+          date: new Date().toLocaleDateString()
+        };
+        const list = getList(STORAGE_KEYS.students);
+        list.unshift(item);
+        saveList(STORAGE_KEYS.students, list);
+        studentForm.reset();
+        const msg = document.getElementById('student-msg');
+        msg.textContent = 'Application received! Admin Khateeb Uddin will contact you on WhatsApp shortly.';
+        msg.classList.remove('hidden');
+      });
+    }
+
+    // Teacher Form
+    const teacherForm = document.getElementById('teacher-form');
+    if (teacherForm) {
+      teacherForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const item = {
+          name: document.getElementById('t-name').value.trim(),
+          phone: document.getElementById('t-phone').value.trim(),
+          subject: document.getElementById('t-subject').value,
+          qual: document.getElementById('t-qual').value.trim(),
+          date: new Date().toLocaleDateString()
+        };
+        const list = getList(STORAGE_KEYS.teachers);
+        list.unshift(item);
+        saveList(STORAGE_KEYS.teachers, list);
+        teacherForm.reset();
+        const msg = document.getElementById('teacher-msg');
+        msg.textContent = 'Teacher application submitted! Admin Khateeb Uddin will review and contact you.';
+        msg.classList.remove('hidden');
+      });
+    }
+
+    // Admin Portal Logic
+    function openAdminLogin() {
+      document.getElementById('admin-login-modal').classList.remove('hidden');
+      document.getElementById('admin-login-error').classList.add('hidden');
+      document.getElementById('admin-pin-input').value = '';
+      safeIcons();
+    }
+    function closeAdminLogin() {
+      document.getElementById('admin-login-modal').classList.add('hidden');
+    }
+
+    const adminLoginForm = document.getElementById('admin-login-form');
+    if (adminLoginForm) {
+      adminLoginForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const pin = document.getElementById('admin-pin-input').value;
+        if (pin === ADMIN_PASSWORD) {
+          closeAdminLogin();
+          renderAdminLists();
+          document.getElementById('admin-dashboard-modal').classList.remove('hidden');
+          safeIcons();
+        } else {
+          document.getElementById('admin-login-error').classList.remove('hidden');
+        }
+      });
+    }
+
+    function closeAdminDashboard() {
+      document.getElementById('admin-dashboard-modal').classList.add('hidden');
+    }
+
+    function renderAdminLists() {
+      const stuList = getList(STORAGE_KEYS.students);
+      const tList = getList(STORAGE_KEYS.teachers);
+
+      document.getElementById('admin-students-list').innerHTML = stuList.length
+        ? stuList.map(s => `
+          <div class="p-3.5 rounded-xl border border-slate-200 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <p class="font-bold text-slate-900">${s.name} <span class="text-xs font-normal text-slate-500">(Parent: ${s.parent})</span></p>
+              <p class="text-xs text-slate-600">${s.program} • ${s.phone}</p>
+            </div>
+            <a href="https://wa.me/${s.phone.replace(/^0/, '92').replace(/[^0-9]/g, '')}" target="_blank" class="bg-emerald-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg">WhatsApp Parent</a>
+          </div>`).join('')
+        : '<p class="text-xs text-slate-400">No student applications yet.</p>';
+
+      document.getElementById('admin-teachers-list').innerHTML = tList.length
+        ? tList.map(t => `
+          <div class="p-3.5 rounded-xl border border-slate-200 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <p class="font-bold text-slate-900">${t.name} <span class="text-xs font-normal text-slate-500">(${t.subject})</span></p>
+              <p class="text-xs text-slate-600">${t.qual} • ${t.phone}</p>
+            </div>
+            <a href="https://wa.me/${t.phone.replace(/^0/, '92').replace(/[^0-9]/g, '')}" target="_blank" class="bg-indigo-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg">WhatsApp Applicant</a>
+          </div>`).join('')
+        : '<p class="text-xs text-slate-400">No teacher applications yet.</p>';
+    }
+
+    // 1-on-1 Classroom & Whiteboard
+    let isDrawing = false, penColor = '#0f172a', penWidth = 3, micOn = true;
+    const strokes = [];
+    let currentStroke = null;
+    const canvas = document.getElementById('whiteboard');
+    const ctx = canvas ? canvas.getContext('2d') : null;
+
+    function redrawBoard() {
+      if (!ctx || !canvas) return;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const st of strokes) {
+        if (!st.points.length) continue;
+        ctx.strokeStyle = st.color;
+        ctx.lineWidth = st.width;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        ctx.moveTo(st.points[0].x, st.points[0].y);
+        for (let i = 1; i < st.points.length; i++) {
+          ctx.lineTo(st.points[i].x, st.points[i].y);
+        }
+        ctx.stroke();
+      }
+    }
+
+    function resizeCanvas() {
+      if (!canvas) return;
+      canvas.width = canvas.parentElement.clientWidth;
+      canvas.height = 380;
+      redrawBoard();
+    }
+
+    function openClassroomModal(isAdmin = false, title = 'Private 1-on-1 Session (Voice + Whiteboard Only)') {
+      document.getElementById('classroom-title').textContent = title;
+      document.getElementById('admin-cam-panel').classList.toggle('hidden', !isAdmin);
+      document.getElementById('security-cam-feeds').classList.add('hidden');
+      document.getElementById('classroom-modal').classList.remove('hidden');
+      setTimeout(resizeCanvas, 50);
+      safeIcons();
+    }
+    function closeClassroomModal() {
+      document.getElementById('classroom-modal').classList.add('hidden');
+    }
+    function toggleSecurityCams() {
+      const feeds = document.getElementById('security-cam-feeds');
+      feeds.classList.toggle('hidden');
+    }
+    function setPenColor(color, width = 3) {
+      penColor = color; penWidth = width;
+    }
+    function undoStroke() {
+      strokes.pop();
+      redrawBoard();
+    }
+    function clearBoard() {
+      strokes.length = 0;
+      if (ctx && canvas) ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+    function toggleMic() {
+      micOn = !micOn;
+      const btn = document.getElementById('mic-btn');
+      btn.className = micOn
+        ? 'inline-flex items-center gap-1.5 text-xs font-bold bg-emerald-600 text-white px-3 py-1.5 rounded-lg'
+        : 'inline-flex items-center gap-1.5 text-xs font-bold bg-red-600 text-white px-3 py-1.5 rounded-lg';
+      btn.innerHTML = micOn ? '<i data-lucide="mic" class="w-3.5 h-3.5"></i> Voice On' : '<i data-lucide="mic-off" class="w-3.5 h-3.5"></i> Muted';
+      safeIcons();
+    }
+
+    if (canvas && ctx) {
+      const getPos = e => {
+        const rect = canvas.getBoundingClientRect();
+        const t = e.touches ? e.touches[0] : e;
+        return { x: t.clientX - rect.left, y: t.clientY - rect.top };
+      };
+      const start = e => {
+        isDrawing = true;
+        const p = getPos(e);
+        currentStroke = { color: penColor, width: penWidth, points: [p] };
+        strokes.push(currentStroke);
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+      };
+      const draw = e => {
+        if (!isDrawing || !currentStroke) return;
+        e.preventDefault();
+        const p = getPos(e);
+        currentStroke.points.push(p);
+        ctx.strokeStyle = currentStroke.color;
+        ctx.lineWidth = currentStroke.width;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+      };
+      const end = () => { isDrawing = false; currentStroke = null; };
+      canvas.addEventListener('mousedown', start);
+      canvas.addEventListener('mousemove', draw);
+      window.addEventListener('mouseup', end);
+      canvas.addEventListener('touchstart', start);
+      canvas.addEventListener('touchmove', draw, { passive: false });
+      window.addEventListener('touchend', end);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      window.switchCourseTab('school');
+      safeIcons();
+    });
+  </script>
+</body>
+</html>
+
+
+
